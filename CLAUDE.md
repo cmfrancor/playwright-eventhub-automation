@@ -78,7 +78,10 @@ tests as to grow the QA's eye for *what to verify in AI output*.
   (`SLOWMO=500` to watch a run). `.env` needs no account vars (only optional `BASE_URL`/`API_URL`/`SLOWMO`).
   `.env`, `playwright/.auth/`, `.playwright-mcp/`, reports are gitignored.
 - `npm test` runs the suite; `npm run typecheck` runs `tsc` over `// @ts-check` files (needs `npm install`);
-  `tsconfig.json` pins `strict: false` so the editor's bundled TypeScript and CI apply the same rules.
+  `tsconfig.json` pins `strict: false` and `.vscode/settings.json` points VS Code at the project's TypeScript, so
+  the editor and CI apply the same rules. `tests/fixtures.js` types the object passed to `base.extend()`
+  explicitly (`Fixtures<TestFixtures, WorkerFixtures, …>`): JS can't pass the generics, and TypeScript 6 infers
+  them wrongly.
 - Registration tests generate a unique email **per test** (`randomEmail()`: timestamp + random string).
 - **Still open**: no test tags (`@Smoke`) yet.
 - History: PR #7 hardened the locators; PR #8 moved to fixtures + assertions in tests; Phase 3 added the API

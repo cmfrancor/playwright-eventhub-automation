@@ -56,10 +56,10 @@ import { RegisterPage } from '../pages/RegisterPage';
  * @property {Account} account
  */
 
-// In plain JS the editor can't infer custom fixture types from base.extend(); declare them so
-// `@ts-check` specs know `registerPage`, `homePage`… exist (and get autocomplete).
-/** @type {import('@playwright/test').TestType<import('@playwright/test').PlaywrightTestArgs & import('@playwright/test').PlaywrightTestOptions & TestFixtures, import('@playwright/test').PlaywrightWorkerArgs & import('@playwright/test').PlaywrightWorkerOptions & WorkerFixtures>} */
-export const test = base.extend({
+// Plain JS can't pass the fixture types to base.extend() as generics, and TypeScript 6 infers them wrongly from
+// the object, so the object is typed explicitly. Specs then know `homePage`, `account`, `booking`…
+/** @type {import('@playwright/test').Fixtures<TestFixtures, WorkerFixtures, import('@playwright/test').PlaywrightTestArgs & import('@playwright/test').PlaywrightTestOptions, import('@playwright/test').PlaywrightWorkerArgs & import('@playwright/test').PlaywrightWorkerOptions>} */
+const fixtures = {
   // Value lives in playwright.config.js `use.apiURL`, next to baseURL.
   apiURL: [undefined, { option: true, scope: 'worker' }],
 
@@ -135,6 +135,8 @@ export const test = base.extend({
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
   myBookingsPage: async ({ page }, use) => use(new MyBookingsPage(page)),
   registerPage: async ({ page }, use) => use(new RegisterPage(page)),
-});
+};
+
+export const test = base.extend(fixtures);
 
 export { expect };
