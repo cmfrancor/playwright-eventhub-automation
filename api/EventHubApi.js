@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Paths are relative ('events', not '/events'): the request context's baseURL must end with '/api/',
  * otherwise URL resolution drops the '/api' segment.
@@ -46,8 +47,10 @@ export class EventHubApi {
         return (await send(this.request, 'POST', 'bookings', data)).data;
     }
 
-    async cancelBooking(id) {
-        return (await send(this.request, 'DELETE', `bookings/${id}`)).data;
+    /** @param {{ ignoreMissing?: boolean }} [options] */
+    async cancelBooking(id, options = {}) {
+        const acceptedStatuses = options.ignoreMissing === true ? [404] : [];
+        return (await send(this.request, 'DELETE', `bookings/${id}`, undefined, acceptedStatuses)).data;
     }
 
     async getBookingByRef(ref) {
