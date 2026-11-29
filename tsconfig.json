@@ -6,7 +6,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "target": "es2022",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "strict": false
   },
   "include": ["tests/**/*.js", "pages/**/*.js", "helpers/**/*.js", "api/**/*.js", "playwright.config.js"]
 }

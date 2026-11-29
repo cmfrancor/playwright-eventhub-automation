@@ -64,6 +64,8 @@ tests as to grow the QA's eye for *what to verify in AI output*.
   `authenticated` option; the purchase test books its **own event** (`event` fixture, created via API and
   **always deleted in teardown**, which cascades its bookings). The 3 featured events are shared by every
   user of the practice app, so tests don't book them. API base: `API_URL` (default EventHub API).
+  A `booking` fixture books 2 tickets on the test's own `event` via API and cancels it in teardown (tolerating
+  a test that already cancelled it: `cancelBooking(id, { ignoreMissing: true })`; without the option it's strict).
 - The purchase journey navigates by UI (home card → event → confirmation → My Bookings) and asserts what the
   user sees there; the API check covers only what the UI doesn't show (the stored customer email).
   `EventPage.goto(id)` is kept for future focused tests and is currently unused (deliberate).
@@ -75,7 +77,8 @@ tests as to grow the QA's eye for *what to verify in AI output*.
   `retain-on-failure` locally, `on-first-retry` in CI; `slowMo` off by default
   (`SLOWMO=500` to watch a run). `.env` needs no account vars (only optional `BASE_URL`/`API_URL`/`SLOWMO`).
   `.env`, `playwright/.auth/`, `.playwright-mcp/`, reports are gitignored.
-- `npm test` runs the suite; `npm run typecheck` runs `tsc` over `// @ts-check` files (needs `npm install`).
+- `npm test` runs the suite; `npm run typecheck` runs `tsc` over `// @ts-check` files (needs `npm install`);
+  `tsconfig.json` pins `strict: false` so the editor's bundled TypeScript and CI apply the same rules.
 - Registration tests generate a unique email **per test** (`randomEmail()`: timestamp + random string).
 - **Still open**: no test tags (`@Smoke`) yet.
 - History: PR #7 hardened the locators; PR #8 moved to fixtures + assertions in tests; Phase 3 added the API

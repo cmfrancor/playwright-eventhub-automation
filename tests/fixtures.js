@@ -1,3 +1,4 @@
+// @ts-check
 import { test as base, expect } from '@playwright/test';
 import { EventHubApi } from '../api/EventHubApi';
 import { HomePage } from '../pages/HomePage';
@@ -25,6 +26,18 @@ import { RegisterPage } from '../pages/RegisterPage';
  */
 
 /**
+ * Shape returned by POST /bookings. `totalPrice` is a string (e.g. "300").
+ * @typedef {Object} SeededBooking
+ * @property {number} id
+ * @property {number} eventId
+ * @property {string} bookingRef
+ * @property {string} customerEmail
+ * @property {number} quantity
+ * @property {string} totalPrice
+ * @property {string} status
+ */
+
+/**
  * @typedef {Object} TestFixtures
  * @property {HomePage} homePage
  * @property {EventPage} eventPage
@@ -34,6 +47,7 @@ import { RegisterPage } from '../pages/RegisterPage';
  * @property {boolean} authenticated
  * @property {EventHubApi} api
  * @property {SeededEvent} event
+ * @property {SeededBooking} booking
  */
 
 /**
@@ -101,6 +115,19 @@ export const test = base.extend({
     });
     await use(event);
     await api.deleteEvent(event.id);
+  },
+
+  booking: async ({ api, account, event }, use) => {
+    const booking = await api.createBooking({
+      eventId: event.id,
+      customerName: 'QA Demo',
+      customerEmail: account.email,
+      customerPhone: '3192810292',
+      quantity: 2,
+    });
+    await use(booking);
+    // A test may cancel the booking itself (e.g. the cancel flow), so "already gone" is fine here.
+    await api.cancelBooking(booking.id, { ignoreMissing: true });
   },
 
   homePage: async ({ page }, use) => use(new HomePage(page)),
