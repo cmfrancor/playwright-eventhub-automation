@@ -7,6 +7,5 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .env
-package-lock.json
 # Playwright MCP scratch output
 .playwright-mcp/
