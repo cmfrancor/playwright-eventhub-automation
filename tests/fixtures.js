@@ -56,15 +56,9 @@ import { RegisterPage } from '../pages/RegisterPage';
  * @property {Account} account
  */
 
-/**
- * @typedef {import('@playwright/test').PlaywrightTestArgs & import('@playwright/test').PlaywrightTestOptions} BuiltInTestArgs
- * @typedef {import('@playwright/test').PlaywrightWorkerArgs & import('@playwright/test').PlaywrightWorkerOptions} BuiltInWorkerArgs
- * @typedef {import('@playwright/test').Fixtures<TestFixtures, WorkerFixtures, BuiltInTestArgs, BuiltInWorkerArgs>} FixtureDefs
- */
-
 // Plain JS can't pass the fixture types to base.extend() as generics, and TypeScript 6 infers them wrongly from
 // the object, so the object is typed explicitly. Specs then know `homePage`, `account`, `booking`…
-/** @type {FixtureDefs} */
+/** @type {import('@playwright/test').Fixtures<TestFixtures, WorkerFixtures, import('@playwright/test').PlaywrightTestArgs & import('@playwright/test').PlaywrightTestOptions, import('@playwright/test').PlaywrightWorkerArgs & import('@playwright/test').PlaywrightWorkerOptions>} */
 const fixtures = {
   // Value lives in playwright.config.js `use.apiURL`, next to baseURL.
   apiURL: [undefined, { option: true, scope: 'worker' }],
